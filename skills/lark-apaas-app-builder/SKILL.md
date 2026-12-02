@@ -1,6 +1,6 @@
 ---
 name: lark-apaas-app-builder
-description: 用飞书妙搭（Lark aPaaS / miaoda / lark-apaas）全栈模板搭一个企业业务应用，或接手改造既有的妙搭项目。覆盖：shared 类型契约先行、Drizzle + 飞书 Postgres 建表、NestJS 模块、React 移动优先页面、飞书 Drive 表格外部数据同步、cron 自动化任务、lark-cli 发布与 DB diff 校验、乐观锁与审计触发器。当用户要在妙搭里做核算/台账/看板/审批单类应用，或对已有 app_xxx 项目说"加个功能/发布/上线/改成定时同步"时使用。
+description: 飞书妙搭全栈应用的搭建、改造与发布。覆盖：shared 类型契约先行、Drizzle + 飞书 Postgres 建表、NestJS 模块、React 移动优先页面、飞书 Drive 表格外部数据同步、cron 自动化任务、lark-cli 发布与 DB diff 校验、乐观锁与审计触发器。当用户要在妙搭里做核算/台账/看板/审批单类应用，或对已有 app_xxx 项目说"加个功能/发布/上线/改成定时同步"时使用。
 whenToUse: 用户提到妙搭、飞书应用、miaoda、lark-apaas、app_ 开头的应用 ID、发布上线、定时同步、把飞书表格数据接进应用；或者工作目录里存在 .spark/meta.json（stack=nestjs-react-fullstack）需要加功能、改页面、排查构建/发布问题。
 ---
 
@@ -137,6 +137,8 @@ export const useSave = (done?: () => void) => {
 细节见 `references/frontend-patterns.md`。
 
 ### 第 5 步：发布（三步，缺一不可）
+
+🔴 CHECKPOINT：发布与结构迁移都不可逆。执行前把「本次改了哪些表结构、release 会带上哪些 commit、要不要先在 dev 验」列给用户，得到确认再发。
 
 ```bash
 git add -A && git commit -m "..."          # 提交后才能发布

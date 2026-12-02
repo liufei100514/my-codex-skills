@@ -24,6 +24,22 @@ node node_modules/stylelint/bin/stylelint.mjs "client/src/**/*.css" --quiet
 
 通过标准：0 error。warning 要么修，要么在提交说明里写清原因。
 
+### A2. 界面体检（AI 味 + 可访问性，2026-12-02 新增）
+
+上线前扫一遍前端，**只看 `noticeable` 级别**：
+
+```powershell
+$npmDir = "$env:USERPROFILE\.workbuddy\binaries\node\versions\24.14.0"
+& "$npmDir\npx.cmd" unslop-anything detect "client/src/components/business-ui"
+& "$npmDir\npx.cmd" unslop-anything detect "client/src/pages"
+```
+
+- 规则：36 条静态规则（焦点框被删 `focus-removed`、div 挂点击 `clickable-div`、动画无 `prefers-reduced-motion`、`transition-all`、毛玻璃堆砌、emoji 当图标、紫渐变、空泛报错文案等）。
+- **不要扫 `client/src/components/ui/*`**：那是 shadcn 组件库自带写法，会固定刷出 `reduced-motion` / `focus-removed` 噪音（成本台实测 183 文件里这类占 20+ 条）。
+- 通过标准：`0 noticeable`。minor 可按需处理，但 `focus-removed` 与 `clickable-div` 属于无障碍硬缺陷，必须清零。
+- 参考实测：2026-12-02 成本台前端 36 条（9 noticeable：7×`focus-removed`、1×`clickable-div`、1×`tabs` 焦点）→ 修完 27 条（**0 noticeable**），`tsc --noEmit` 通过。
+- 修法口径（见 `Skills/unslop-anything/NOTICE.md`）：删了 `outline-none` 就补 `focus-visible:ring-2 focus-visible:ring-ring`；`div` 上的 `onClick` 改成 `onPointerDown` 或换真按钮；容器用 `focus-within:ring-*` 表达内部控件焦点。
+
 ---
 
 ## B. 逻辑测试（纯函数优先）
